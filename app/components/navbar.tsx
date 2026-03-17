@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "next/link";
 
 export default function Navbar() {
     return (
@@ -8,9 +8,9 @@ export default function Navbar() {
                <li><Link href="/" className="hover:text-gray-300">Home</Link></li>
                <li><Link href="/about" className="hover:text-gray-300">About</Link></li>
                <li><Link href="/movies" className="hover:text-gray-300">Movies</Link></li>
+               <li><Link href="/register" className="hover:text-gray-300">Register</Link></li>
                <li><Link href="/login" className="hover:text-gray-300">Login</Link></li>
-               <li><Link href="/login/register" className="hover:text-gray-300">register</Link></li>
            </ul>
        </nav>
-    )
+    );
 }
