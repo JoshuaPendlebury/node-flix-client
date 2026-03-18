@@ -27,3 +27,26 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
     // return success response, there is no movie data
     return new Response(null, { status: 204 });
 }
+
+export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+    // parse request body
+    const body = await req.json();
+
+    // get id from url param
+    const { id } = await params;
+
+    // call server api
+    const res: Response = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/v1/movies/${id}`, {
+        'method': 'PUT',
+        'headers': { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+
+    // api put failure
+    if (!res.ok) {
+        const errorText: string = await res.text();
+        return new Response( errorText, { status: res.status });
+    }
+    // success
+    return Response.json({ success: true });
+};
